@@ -57,11 +57,11 @@ function App() {
   }, [])
   
   return (
-    <>
+    <div className='game'>
       <ScoreBoard currentScore={currentScore} highestScore={highestScore} />
       <button onClick={resetGame}>Reset Game</button>
       <CardGrid cards={cards} onMatch={incrementCurrentScore} onMismatch={resetScore} />
-    </>
+    </div>
   )
 }
 

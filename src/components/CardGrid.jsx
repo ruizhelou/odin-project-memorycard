@@ -6,7 +6,6 @@ function CardGrid({ cards, onMatch, onMismatch }) {
     const [selectedCard1, setSelectedCard1] = useState(null)
     const [selectedCard2, setSelectedCard2] = useState(null)
     const [matchedCards, setMatchedCards] = useState([])
-    const [hasMounted, setHasMounted] = useState(false)
 
     function handleClick(e, card) {
         if(matchedCards.includes(card)) {
@@ -18,12 +17,6 @@ function CardGrid({ cards, onMatch, onMismatch }) {
             setSelectedCard2(card)
         }
     }
-
-    useEffect(() => {
-        setHasMounted(false)
-        const timeout = setTimeout(() => setHasMounted(true), 1000)
-        return () => clearTimeout(timeout)
-    }, [cards])
 
     useEffect(() => {
         if(selectedCard1 !== null && selectedCard2 !== null) {
@@ -48,7 +41,7 @@ function CardGrid({ cards, onMatch, onMismatch }) {
                 {
                     const isSelected = card === selectedCard1 || card === selectedCard2
                     const isDisabled = matchedCards.includes(card)
-                    return <Card key={card.id} card={card} onClick={handleClick} isSelected={isSelected} isDisabled={isDisabled} hasMounted={hasMounted}/>
+                    return <Card key={card.id} card={card} onClick={handleClick} isSelected={isSelected} isDisabled={isDisabled}/>
                 })
             }
         </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-function Card({ card, onClick, isSelected, isDisabled, hasMounted }) {
+function Card({ card, onClick, isSelected, isDisabled }) {
     const [loading, setLoading] = useState(true)
     const [hasError, setHasError] = useState(false)
     const [imageUrl, setImageUrl] = useState('')
@@ -26,10 +26,7 @@ function Card({ card, onClick, isSelected, isDisabled, hasMounted }) {
         )
     }
     
-    let classNames = ['card']
-    if(hasMounted) {
-        classNames.push('mounted')
-    }
+    let classNames = ['']
     if(isDisabled) {
         classNames.push('matched')
     } else if (isSelected) {
@@ -37,10 +34,15 @@ function Card({ card, onClick, isSelected, isDisabled, hasMounted }) {
     } else {
         classNames.push('hide')
     }
+    classNames = classNames.join(' ')
 
     return (
-        <div className={ classNames.join(' ') } onClick={e => onClick(e, card) }>
-            { hasError ? <div>{card.imageId}</div> : <img src={imageUrl} alt="" />}
+        <div className={ 'card' } onClick={e => onClick(e, card) }>
+            { 
+                hasError ? 
+                    <div className={classNames}>{card.imageId}</div> : 
+                    <img className={classNames} src={imageUrl} alt="" />
+            }
         </div>
     )
 }
