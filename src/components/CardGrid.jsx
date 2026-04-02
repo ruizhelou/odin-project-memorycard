@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 
 import Card from './Card'
 
-function CardGrid({ cards }) {
+function CardGrid({ cards, onMatch, onMismatch }) {
     const [selectedCard1, setSelectedCard1] = useState(null)
     const [selectedCard2, setSelectedCard2] = useState(null)
     const [matchedCards, setMatchedCards] = useState([])
@@ -23,6 +23,9 @@ function CardGrid({ cards }) {
         if(selectedCard1 !== null && selectedCard2 !== null) {
             if(selectedCard1.imageId === selectedCard2.imageId) {
                 setMatchedCards([...matchedCards, selectedCard1, selectedCard2])
+                onMatch()
+            } else {
+                onMismatch()
             }
             setSelectedCard1(null)
             setSelectedCard2(null)

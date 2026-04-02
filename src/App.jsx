@@ -1,9 +1,25 @@
-import { useState } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import './App.css'
 
 import CardGrid from './components/CardGrid'
+import ScoreBoard from './components/ScoreBoard'
 
 function App() {
+  const [currentScore, setCurrentScore] = useState(0)
+  const [highestScore, setHighestScore] = useState(0)
+  const [cards, setCards] = useState([])
+
+  function incrementCurrentScore() {
+    const newScore = currentScore + 1
+    setCurrentScore(newScore)
+    if(highestScore < newScore) {
+      setHighestScore(newScore)
+    }
+  }
+
+  function resetScore() {
+    setCurrentScore(0)
+  }
 
   function generateRandomNumbers(n, max) {
     let nums = []
@@ -22,20 +38,29 @@ function App() {
     list.sort(() => Math.random() - 0.5)
   }
 
-  const imageIds = generateRandomNumbers(8, 500)
-  const duplicateImageIds = [...imageIds, ...imageIds]
-  const cards = duplicateImageIds.map(imageId => {
-    return {
-      id: crypto.randomUUID(),
-      imageId: imageId
-    }
-  })
-  shuffle(cards)
+  function resetGame() {
+    const imageIds = generateRandomNumbers(8, 500)
+    const duplicateImageIds = [...imageIds, ...imageIds]
+    const newCards = duplicateImageIds.map(imageId => {
+      return {
+        id: crypto.randomUUID(),
+        imageId: imageId
+      }
+    })
+    shuffle(newCards)
+    setCards(newCards)
+    setCurrentScore(0)
+  }
 
+  useEffect(() => {
+    resetGame()
+  }, [])
+  
   return (
     <>
-      <div>Hello world</div>
-      <CardGrid cards={cards}/>
+      <ScoreBoard currentScore={currentScore} highestScore={highestScore} />
+      <button onClick={resetGame}>Reset Game</button>
+      <CardGrid cards={cards} onMatch={incrementCurrentScore} onMismatch={resetScore} />
     </>
   )
 }
