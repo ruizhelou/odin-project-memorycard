@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 import CardGrid from './components/CardGrid'

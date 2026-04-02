@@ -9,16 +9,25 @@
 }
 
 .card-container {
-  display: grid;
-  grid-template-columns: auto auto auto auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
 }
 
 .card {
-  
+  transition: opacity 5s;
+  min-width: 200px;
+  min-height: 200px;
+}
+
+/* After mount override transition speed */
+.mounted.card {
+  transition: opacity 0.25s ease;
 }
 
 .card:hover {
-  opacity: 0.5;
+  box-shadow: 0px 5px 5px 5px lightgray;
 }
 
 .show {
@@ -26,9 +35,9 @@
 }
 
 .hide {
-  opacity: 0.2;
+  opacity: 0.25;
 }
 
-.disabled {
+.matched {
   opacity: 0;
 }
